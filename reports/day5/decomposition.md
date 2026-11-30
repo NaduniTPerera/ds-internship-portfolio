@@ -1,10 +1,10 @@
 # Day 5 - Hourly demand: series and decomposition
 
-Source: `zone_hourly_demand` (sql/005_zone_hourly_demand.sql). 20 busiest pickup zones × 4,368 hours (Jan 1 - Jun 30, 2024) = 87,360 rows. **Full hour grid**: an hour with no pickups is stored as 0, not left out, so 'same hour yesterday / last week' always refers to the right row.
+Source: `zone_hourly_demand` (sql/005_zone_hourly_demand.sql). 20 busiest pickup zones Ã— 4,368 hours (Jan 1 - Jun 30, 2024) = 87,360 rows. **Full hour grid**: an hour with no pickups is stored as 0, not left out, so 'same hour yesterday / last week' always refers to the right row.
 
 Decomposition: **MSTL** (statsmodels) with two seasonal periods, 24 h (daily) and 168 h (weekly), robust to outliers. Seasonal strength = share of the (seasonal + remainder) variance explained by that seasonal component.
 
-| Zone | Mean pickups/h | Daily seasonality strength | Weekly seasonality strength | Trend Jan → Jun | Weekday peak hour | Weekend peak hour | Quietest hour | Weekend vs weekday volume |
+| Zone | Mean pickups/h | Daily seasonality strength | Weekly seasonality strength | Trend Jan â†’ Jun | Weekday peak hour | Weekend peak hour | Quietest hour | Weekend vs weekday volume |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Midtown Center | 213 | 0.94 | 0.81 | +23% | 18:00 | 17:00 | 03:00 | -41% |
 | JFK Airport | 199 | 0.91 | 0.34 | +15% | 16:00 | 22:00 | 04:00 | +1% |

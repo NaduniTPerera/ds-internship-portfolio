@@ -15,7 +15,6 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from statsmodels.tsa.seasonal import MSTL  # noqa: E402
 
@@ -64,7 +63,7 @@ def plot_zone(name: str, series: pd.Series, res) -> plt.Figure:
 
 def daily_profile(series: pd.Series) -> pd.DataFrame:
     """Average pickups by weekday x hour (for the written comparison)."""
-    s = pd.DataFrame({"pickups": series.to_numpy(), "weekday": series.index.dayofweek,
+    s = pd.DataFrame({"pickups": series.to_numpy(), "weekday": series.index.day_of_week,
                       "hour": series.index.hour})
     return s.pivot_table(index="hour", columns="weekday", values="pickups", aggfunc="mean")
 
@@ -99,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
         "# Day 5 - Hourly demand: series and decomposition",
         "",
         "Source: `zone_hourly_demand` (sql/005_zone_hourly_demand.sql). 20 busiest pickup "
-        "zones × 4,368 hours (Jan 1 - Jun 30, 2024) = 87,360 rows. **Full hour grid**: an "
+        "zones Ã— 4,368 hours (Jan 1 - Jun 30, 2024) = 87,360 rows. **Full hour grid**: an "
         "hour with no pickups is stored as 0, not left out, so 'same hour yesterday / last "
         "week' always refers to the right row.",
         "",
@@ -108,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
         "(seasonal + remainder) variance explained by that seasonal component.",
         "",
         "| Zone | Mean pickups/h | Daily seasonality strength | Weekly seasonality strength "
-        "| Trend Jan → Jun | Weekday peak hour | Weekend peak hour | Quietest hour "
+        "| Trend Jan â†’ Jun | Weekday peak hour | Weekend peak hour | Quietest hour "
         "| Weekend vs weekday volume |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *[f"| {r.zone} | {r.mean:.0f} | {r.daily:.2f} | {r.weekly:.2f} | {r.trend_change:+.0%} "
