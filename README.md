@@ -55,6 +55,7 @@ Host port 5433 is used so it does not clash with a local Postgres on 5432.
 | 1   | NYC Taxi data warehouse: Postgres 16 in Docker, download + chunked loader, star schema, 10 KPI queries, DuckDB benchmark, indexing | Done |
 | 2   | Data quality audit and EDA: profiling, 16 pandera rules, CI quality gate, cleaning policy, 9 EDA charts, rule tests | Done |
 | 3   | Statistics and experimentation (Olist): hypothesis tests, effect sizes, bootstrap, multiple comparisons, Simpson's paradox, power analysis | Done |
+| 4   | Supervised ML: late-delivery risk model with leakage-safe features, time split, 4 models, business threshold, MLflow registry | Done |
 
 ## Day 1: star schema
 
@@ -192,3 +193,26 @@ The Day 2 profiler checks the new order table.
 | 5. Lateness by state | [`q2_lateness_by_state.md`](reports/day3/q2_lateness_by_state.md) | 3-21% late by state; 124 of 351 pairs differ after Bonferroni |
 | 6. Simpson's paradox | [`q3_simpson_check.md`](reports/day3/q3_simpson_check.md) | Same effect inside every region and category; adjusted effect -2.01 |
 | 7. Experiment design | [`q4_experiment_plan.md`](reports/day3/q4_experiment_plan.md) | 2,593 reviewed orders per group for 0.1 stars, but the realistic effect is 0.016-0.05 stars |
+
+## Day 4: Late-delivery risk model (Olist)
+
+Predict at order approval whether an order will arrive after its estimated date.
+
+```bash
+uv run python -m delivery_model.features   # leakage-safe features -> data/processed/
+uv run python -m delivery_model.train      # 7 configurations, MLflow tracking + registry
+uv run python -m delivery_model.diagnose   # why the test period behaves differently
+uv run mlflow ui --backend-store-uri sqlite:///mlflow.db   # browse runs: http://127.0.0.1:5000
+```
+
+| Task | Where | Result |
+|---|---|---|
+| 1. Problem framing | [`problem_framing.md`](reports/day4/problem_framing.md) | Target, prediction moment (approval), allowed vs leakage features |
+| 2. Features | [`features.md`](reports/day4/features.md) | 25 features, incl. haversine distance and **point-in-time** seller and route history (only deliveries completed before approval) |
+| 3. Time split | [`model_report.md`](reports/day4/model_report.md) | Train 2016-17, validate Jan-Apr 2018, test May-Aug 2018. A random split overstated ROC-AUC: 0.80 vs 0.66 |
+| 4. Models | `src/delivery_model/pipeline.py` | Pipeline + ColumnTransformer; dummy, logistic regression, random forest, LightGBM, each with and without `class_weight` |
+| 5. Metrics | [`model_report.md`](reports/day4/model_report.md) | ROC-AUC, PR-AUC, precision/recall/F1, confusion matrix, calibration. The dummy is 89% accurate and useless |
+| 6. Business threshold | [`model_report.md`](reports/day4/model_report.md), [`test_diagnosis.md`](reports/day4/test_diagnosis.md) | Saves 24% vs no model on validation. In the calm test period a 5 BRL action does not pay off; a 1 BRL action saves 28% |
+| 7. MLflow | `mlflow.db`, `mlruns/` (local, not in git) | 16 runs; `late_delivery_model` version 2 = `champion` |
+
+Most important feature: `slack_days` (promised days minus the route's usual delivery time).

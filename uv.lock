@@ -520,6 +520,7 @@ dependencies = [
     { name = "scikit-learn" },
     { name = "scipy" },
     { name = "seaborn" },
+    { name = "skops" },
     { name = "sqlalchemy" },
     { name = "statsmodels" },
 ]
@@ -548,6 +549,7 @@ requires-dist = [
     { name = "scikit-learn", specifier = "==1.9.1" },
     { name = "scipy", specifier = "==1.18.1" },
     { name = "seaborn", specifier = "==0.13.2" },
+    { name = "skops", specifier = "==0.16.0" },
     { name = "sqlalchemy", specifier = "==2.1.9" },
     { name = "statsmodels", specifier = "==0.15.0" },
 ]

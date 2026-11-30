@@ -40,3 +40,8 @@ pgdata/
 .DS_Store
 Thumbs.db
 
+
+# MLflow tracking database and run artifacts (local only)
+mlflow.db
+mlruns/
+mlartifacts/

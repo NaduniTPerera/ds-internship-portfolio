@@ -1,6 +1,6 @@
 # Day 4 - Features
 
-96,470 delivered orders, 21 features, target `is_late` (6.8% late). Code: `src/delivery_model/features.py`, `sql/olist/003_model_base.sql`.
+96,470 delivered orders, 25 features, target `is_late` (6.8% late). Code: `src/delivery_model/features.py`, `sql/olist/003_model_base.sql`.
 
 | Feature | Type | Definition |
 |---|---|---|
@@ -13,6 +13,10 @@
 | `n_items`, `n_products`, `n_sellers` | numeric | Size of the order |
 | `seller_hist_orders` | numeric | Seller's orders delivered *before* this approval |
 | `seller_hist_late_rate` | numeric | Late rate of those orders, smoothed toward the overall known late rate with 10 pseudo-orders |
+| `route_hist_days` | numeric | Average delivery time (days) of earlier deliveries on the same seller-state → customer-state route, completed before this approval (smoothed with 20 pseudo-orders) |
+| `slack_days` | numeric | `promised_days` - `route_hist_days`: how generous the promise is compared with what the route normally takes |
+| `route_hist_late_rate` | numeric | Late rate of earlier completed deliveries on the same route (smoothed) |
+| `recent_late_rate_30d` | numeric | Late rate of ALL deliveries completed in the 30 days before this approval (current conditions) |
 | `seller_is_new` | binary | 1 if the seller has no delivered history yet (5.3% of orders) |
 | `same_state` | binary | Seller and customer in the same state |
 | `purchase_hour` | numeric | Hour of purchase (0-23) |
@@ -55,6 +59,10 @@ Note: 6 orders have negative `promised_days` (approved after their estimated dat
 | seller_hist_orders | float64 | 96,470 | 0 | 0.0 | 1,595 | 0.00 | 1,780.00 | 0.00 (5.3%), 1.00 (3.1%), 2.00 (2.4%) |
 | seller_hist_late_rate | float64 | 96,470 | 0 | 0.0 | 84,508 | 0.00 | 0.42 | 0.00 (0.3%), 0.00 (0.1%), 0.01 (0.0%) |
 | purchase_hour | int32 | 96,470 | 0 | 0.0 | 24 | 0 | 23 | 16 (6.7%), 11 (6.6%), 14 (6.6%) |
+| route_hist_days | float64 | 96,470 | 256 | 0.27 | 65,060 | 6.30 | 25.36 | NULL (0.3%), 8.07 (0.1%), 8.09 (0.1%) |
+| slack_days | float64 | 96,470 | 256 | 0.27 | 95,955 | -16.06 | 141.40 | NULL (0.3%), 8.93 (0.0%), 9.75 (0.0%) |
+| route_hist_late_rate | float64 | 96,470 | 256 | 0.27 | 64,750 | 0.00 | 0.27 | NULL (0.3%), 0.04 (0.1%), 0.04 (0.1%) |
+| recent_late_rate_30d | float64 | 96,470 | 256 | 0.27 | 23,965 | 0.00 | 0.25 | 0.00 (2.2%), NULL (0.3%), 0.04 (0.2%) |
 | category | str | 96,470 | 0 | 0.0 | 74 | agro_industry_and_commerce | watches_gifts | bed_bath_table (9.5%), health_beauty (8.9%), sports_leisure (7.8%) |
 | seller_state | str | 96,470 | 0 | 0.0 | 22 | AM | SP | SP (70.9%), MG (7.9%), PR (7.7%) |
 | customer_state | str | 96,470 | 0 | 0.0 | 27 | AC | TO | SP (42.0%), RJ (12.8%), MG (11.8%) |
