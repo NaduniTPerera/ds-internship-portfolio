@@ -45,3 +45,6 @@ Thumbs.db
 mlflow.db
 mlruns/
 mlartifacts/
+
+# Evidently HTML reports are ~5 MB and regenerable (see README Day 7)
+reports/day7/monitoring/*.html

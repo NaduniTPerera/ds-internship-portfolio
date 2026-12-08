@@ -1,0 +1,974 @@
+{
+  "results": {
+    "all new months": {
+      "drift_share": 0.44,
+      "drift_share_excluding_calendar": 0.4166666666666667,
+      "drifted_features": [
+        "category",
+        "freight",
+        "promised_days",
+        "purchase_month",
+        "recent_late_rate_30d",
+        "route_hist_days",
+        "route_hist_late_rate",
+        "seller_hist_late_rate",
+        "seller_hist_orders",
+        "slack_days",
+        "volume_cm3"
+      ],
+      "features": {
+        "distance_km": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.09753613335085429,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "promised_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.46734825755778686,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "freight_price_ratio": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.03314429183530578,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "price": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.01798940803162713,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "freight": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.1530404304294631,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "weight_g": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.07121017119523058,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "volume_cm3": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.107583193211913,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "n_items": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.009922770921955988,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "n_products": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.004643365997232055,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "n_sellers": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.017827101412502138,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "seller_hist_orders": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.8888934905694184,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "seller_hist_late_rate": {
+          "method": "Wasserstein distance (normed)",
+          "value": 2.2417457615342165,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "purchase_hour": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.02400455490444124,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "route_hist_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.47793488797006956,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "slack_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.6462517704815192,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "route_hist_late_rate": {
+          "method": "Wasserstein distance (normed)",
+          "value": 2.1128975735183064,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "recent_late_rate_30d": {
+          "method": "Wasserstein distance (normed)",
+          "value": 1.952721833230162,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "same_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.05260816491188587,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "seller_is_new": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.04144796798537069,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "distance_missing": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.0036775900130084113,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "category": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.18017123396167958,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "seller_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.08749200677574058,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "customer_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.057124593971950625,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "purchase_weekday": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.026831286900769066,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "purchase_month": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.5515891820156598,
+          "threshold": 0.1,
+          "drifted": true
+        }
+      },
+      "prediction": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.4522458395927406,
+        "threshold": 0.1,
+        "drifted": true
+      }
+    },
+    "2018-05": {
+      "drift_share": 0.48,
+      "drift_share_excluding_calendar": 0.4583333333333333,
+      "drifted_features": [
+        "category",
+        "distance_km",
+        "freight",
+        "promised_days",
+        "purchase_month",
+        "recent_late_rate_30d",
+        "route_hist_days",
+        "route_hist_late_rate",
+        "seller_hist_late_rate",
+        "seller_hist_orders",
+        "seller_state",
+        "slack_days"
+      ],
+      "features": {
+        "distance_km": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.11246608289629499,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "promised_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.30983674398791167,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "freight_price_ratio": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.05809425160026378,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "price": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.03737502539702421,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "freight": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.11483434771468111,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "weight_g": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.029090826805913718,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "volume_cm3": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.06457506081285015,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "n_items": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.03680802657394595,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "n_products": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.0036199639378341726,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "n_sellers": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.016598220700419174,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "seller_hist_orders": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.8553328034184371,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "seller_hist_late_rate": {
+          "method": "Wasserstein distance (normed)",
+          "value": 2.6538357996949227,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "purchase_hour": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.02407731805547575,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "route_hist_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.5182261790404324,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "slack_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.48258185862631475,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "route_hist_late_rate": {
+          "method": "Wasserstein distance (normed)",
+          "value": 2.2488093117851164,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "recent_late_rate_30d": {
+          "method": "Wasserstein distance (normed)",
+          "value": 4.925081420983674,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "same_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.053313372629760485,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "seller_is_new": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.04622685726252455,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "distance_missing": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.0011723009117428178,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "category": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.1701322738206906,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "seller_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.10266329821270355,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "customer_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.06354431413902469,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "purchase_weekday": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.05226189423285061,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "purchase_month": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.7221025178592475,
+          "threshold": 0.1,
+          "drifted": true
+        }
+      },
+      "prediction": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.4613551226740602,
+        "threshold": 0.1,
+        "drifted": true
+      }
+    },
+    "2018-06": {
+      "drift_share": 0.44,
+      "drift_share_excluding_calendar": 0.4166666666666667,
+      "drifted_features": [
+        "category",
+        "freight",
+        "promised_days",
+        "purchase_month",
+        "recent_late_rate_30d",
+        "route_hist_days",
+        "route_hist_late_rate",
+        "seller_hist_late_rate",
+        "seller_hist_orders",
+        "slack_days",
+        "volume_cm3"
+      ],
+      "features": {
+        "distance_km": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.0737194552046179,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "promised_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.4366954708025096,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "freight_price_ratio": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.07891988682011802,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "price": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.022619166777673335,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "freight": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.20182274919319368,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "weight_g": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.05786939381097528,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "volume_cm3": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.11305196340345683,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "n_items": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.01733225230774685,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "n_products": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.012260216958344576,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "n_sellers": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.019186831469013024,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "seller_hist_orders": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.9056555346726517,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "seller_hist_late_rate": {
+          "method": "Wasserstein distance (normed)",
+          "value": 2.4594046392739988,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "purchase_hour": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.026407549523805623,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "route_hist_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.5232624953907336,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "slack_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.40143843518243594,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "route_hist_late_rate": {
+          "method": "Wasserstein distance (normed)",
+          "value": 2.2732270141075595,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "recent_late_rate_30d": {
+          "method": "Wasserstein distance (normed)",
+          "value": 2.6735712094198743,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "same_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.039453043191042085,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "seller_is_new": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.03944662591515425,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "distance_missing": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.002738214172537492,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "category": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.1880065785795322,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "seller_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.09453264314938392,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "customer_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.04984196378546766,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "purchase_weekday": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.015698947676427082,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "purchase_month": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.7412978181143635,
+          "threshold": 0.1,
+          "drifted": true
+        }
+      },
+      "prediction": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.35268734730459966,
+        "threshold": 0.1,
+        "drifted": true
+      }
+    },
+    "2018-07": {
+      "drift_share": 0.44,
+      "drift_share_excluding_calendar": 0.4166666666666667,
+      "drifted_features": [
+        "category",
+        "freight",
+        "promised_days",
+        "purchase_month",
+        "recent_late_rate_30d",
+        "route_hist_days",
+        "route_hist_late_rate",
+        "seller_hist_late_rate",
+        "seller_hist_orders",
+        "slack_days",
+        "volume_cm3"
+      ],
+      "features": {
+        "distance_km": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.04553510733562419,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "promised_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.639383448656523,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "freight_price_ratio": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.0815068927056581,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "price": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.022264769723941452,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "freight": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.21629906734949825,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "weight_g": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.08646923067105997,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "volume_cm3": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.12258492494080885,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "n_items": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.0306148446502875,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "n_products": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.02100615696188131,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "n_sellers": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.016187229552214286,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "seller_hist_orders": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.9383704301712141,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "seller_hist_late_rate": {
+          "method": "Wasserstein distance (normed)",
+          "value": 2.0453965516257804,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "purchase_hour": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.03019260088895115,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "route_hist_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.5169772320097873,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "slack_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.9070985271011304,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "route_hist_late_rate": {
+          "method": "Wasserstein distance (normed)",
+          "value": 2.107975121522167,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "recent_late_rate_30d": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.7929585616098049,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "same_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.031409960846193706,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "seller_is_new": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.03466366174439802,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "distance_missing": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.008019456910013484,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "category": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.19235168534139152,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "seller_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.08951356611917792,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "customer_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.05394549458739225,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "purchase_weekday": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.04353692494137443,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "purchase_month": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.726339132061039,
+          "threshold": 0.1,
+          "drifted": true
+        }
+      },
+      "prediction": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.44424498966007847,
+        "threshold": 0.1,
+        "drifted": true
+      }
+    },
+    "2018-08": {
+      "drift_share": 0.52,
+      "drift_share_excluding_calendar": 0.5,
+      "drifted_features": [
+        "category",
+        "distance_km",
+        "freight",
+        "promised_days",
+        "purchase_month",
+        "recent_late_rate_30d",
+        "route_hist_days",
+        "route_hist_late_rate",
+        "seller_hist_late_rate",
+        "seller_hist_orders",
+        "slack_days",
+        "volume_cm3",
+        "weight_g"
+      ],
+      "features": {
+        "distance_km": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.18828500648390506,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "promised_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 1.1963365647382038,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "freight_price_ratio": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.02844054405046292,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "price": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.030351461510831165,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "freight": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.1106832242770382,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "weight_g": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.1217434257262797,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "volume_cm3": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.13735956377952374,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "n_items": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.03227715773937714,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "n_products": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.01763586874616622,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "n_sellers": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.020698705022440186,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "seller_hist_orders": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.8629980751774514,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "seller_hist_late_rate": {
+          "method": "Wasserstein distance (normed)",
+          "value": 1.7810466792210498,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "purchase_hour": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.02552909617286155,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "route_hist_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.40416670692392825,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "slack_days": {
+          "method": "Wasserstein distance (normed)",
+          "value": 1.447954289349891,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "route_hist_late_rate": {
+          "method": "Wasserstein distance (normed)",
+          "value": 1.8222289069589712,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "recent_late_rate_30d": {
+          "method": "Wasserstein distance (normed)",
+          "value": 0.4041781126320925,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "same_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.08344668709465619,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "seller_is_new": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.04477836255966647,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "distance_missing": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.0034535708857166,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "category": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.20021140455590866,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "seller_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.08250435830567085,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "customer_state": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.08680677836833696,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "purchase_weekday": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.026321821943265322,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "purchase_month": {
+          "method": "Jensen-Shannon distance",
+          "value": 0.7089406685861805,
+          "threshold": 0.1,
+          "drifted": true
+        }
+      },
+      "prediction": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.6062332501060543,
+        "threshold": 0.1,
+        "drifted": true
+      }
+    }
+  },
+  "alerts": [
+    {
+      "period": "all new months",
+      "level": "ALERT",
+      "rule": "data drift share > 30%",
+      "value": "44% (42% without calendar)"
+    },
+    {
+      "period": "all new months",
+      "level": "WARN",
+      "rule": "prediction drift",
+      "value": "distance 0.45 (threshold 0.1)"
+    },
+    {
+      "period": "all new months",
+      "level": "ALERT",
+      "rule": "PR-AUC drop > 0.05",
+      "value": "0.064 vs 0.242 (drop 0.179)"
+    },
+    {
+      "period": "2018-05",
+      "level": "ALERT",
+      "rule": "data drift share > 30%",
+      "value": "48% (46% without calendar)"
+    },
+    {
+      "period": "2018-05",
+      "level": "WARN",
+      "rule": "prediction drift",
+      "value": "distance 0.46 (threshold 0.1)"
+    },
+    {
+      "period": "2018-05",
+      "level": "ALERT",
+      "rule": "PR-AUC drop > 0.05",
+      "value": "0.130 vs 0.242 (drop 0.112)"
+    },
+    {
+      "period": "2018-06",
+      "level": "ALERT",
+      "rule": "data drift share > 30%",
+      "value": "44% (42% without calendar)"
+    },
+    {
+      "period": "2018-06",
+      "level": "WARN",
+      "rule": "prediction drift",
+      "value": "distance 0.35 (threshold 0.1)"
+    },
+    {
+      "period": "2018-06",
+      "level": "ALERT",
+      "rule": "PR-AUC drop > 0.05",
+      "value": "0.072 vs 0.242 (drop 0.170)"
+    },
+    {
+      "period": "2018-07",
+      "level": "ALERT",
+      "rule": "data drift share > 30%",
+      "value": "44% (42% without calendar)"
+    },
+    {
+      "period": "2018-07",
+      "level": "WARN",
+      "rule": "prediction drift",
+      "value": "distance 0.44 (threshold 0.1)"
+    },
+    {
+      "period": "2018-07",
+      "level": "ALERT",
+      "rule": "PR-AUC drop > 0.05",
+      "value": "0.051 vs 0.242 (drop 0.191)"
+    },
+    {
+      "period": "2018-08",
+      "level": "ALERT",
+      "rule": "data drift share > 30%",
+      "value": "52% (50% without calendar)"
+    },
+    {
+      "period": "2018-08",
+      "level": "WARN",
+      "rule": "prediction drift",
+      "value": "distance 0.61 (threshold 0.1)"
+    },
+    {
+      "period": "2018-08",
+      "level": "ALERT",
+      "rule": "PR-AUC drop > 0.05",
+      "value": "0.056 vs 0.242 (drop 0.186)"
+    }
+  ]
+}

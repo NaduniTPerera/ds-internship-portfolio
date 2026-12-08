@@ -29,7 +29,6 @@ dependencies = [
     "fastapi==0.165.0",
     "pydantic==2.14.4",
     "uvicorn==0.55.0",
-    "evidently==0.7.23",
 ]
 
 [dependency-groups]

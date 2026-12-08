@@ -1,0 +1,5 @@
+# Isolated environment for Evidently (it does not support pandas 3, used by the main project).
+evidently==0.7.23
+pandas==2.3.3
+numpy==2.5.5
+pyarrow==26.0.1
