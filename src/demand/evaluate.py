@@ -176,6 +176,32 @@ def write_report() -> None:
                   "", f"{', '.join(f'`{m}`' for m in subset_methods)} ran on these 3 zones "
                   "only; every method is scored here on the same 3 zones.", "",
                   *table_md(three), ""]
+    if {"mstl_ets", "auto_arima"} <= set(all_preds):
+        t = three.set_index("method")
+        lines += [
+            "## Why the statistical models lose here",
+            "",
+            f"On the 3 zones, MSTL + ETS (MASE {t.at['mstl_ets', 'MASE']:.2f}) and AutoARIMA "
+            f"(MASE {t.at['auto_arima', 'MASE']:.2f}) are worse than plain seasonal naive "
+            f"(MASE {t.at['seasonal_naive', 'MASE']:.2f}), while the global LightGBM is the "
+            "best method. Selected models and orders: [`statistical_models.md`]"
+            "(statistical_models.md).",
+            "",
+            "- **AutoARIMA** only models the daily (24 h) cycle, by design (a 168 h seasonal "
+            "ARIMA is too slow to fit). It cannot tell a Saturday night from a Tuesday night, "
+            "which matters a lot in nightlife and business zones.",
+            "- **MSTL + ETS** handles both cycles, but the selected trend models are flat "
+            "(ETS with no trend), and the daily and weekly shapes are averaged over 8 weeks "
+            "of history and refitted once a week. Holidays and changing early-summer patterns "
+            "get smoothed out.",
+            "- **LightGBM** sees the most recent same-hour values directly (lags 24, 168, 336 h "
+            "and the 4-week same-hour mean), learns from all 20 zones at once, and knows the "
+            "holiday calendar.",
+            "",
+            "A more sophisticated method is not automatically better: the seasonal baselines "
+            "set a high bar, and only the global LightGBM beat it.",
+            "",
+        ]
     lines += mape_demo(all_preds)
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
