@@ -1,9 +1,13 @@
-# PostgreSQL 16 warehouse for the NYC Taxi project.
+# PostgreSQL 16 warehouse (Days 1-7) + the late-delivery serving stack (Day 7).
 #
-# Start (run from the repo root):
+# Database only (run from the repo root):
 #   docker compose --env-file .env -f docker/docker-compose.yml up -d
-# Stop (data is kept in the named volume):
-#   docker compose --env-file .env -f docker/docker-compose.yml down
+# Full serving stack: postgres + mlflow server + api (profile "serving"):
+#   docker compose --env-file .env -f docker/docker-compose.yml --profile serving up -d --build
+#   uv run python -m serving.promote      # copy the champion model into the server registry
+#   docker compose --env-file .env -f docker/docker-compose.yml --profile serving restart api
+# Stop (data is kept in the named volumes):
+#   docker compose --env-file .env -f docker/docker-compose.yml --profile serving down
 
 name: ds-intern
 
@@ -39,5 +43,60 @@ services:
       retries: 5
       start_period: 10s
 
+  # MLflow tracking server + model registry. Artifacts are proxied through the server
+  # (--artifacts-destination), so clients never need its file paths.
+  mlflow:
+    image: ds-intern-api:1.0
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ds_mlflow
+    profiles: ["serving"]
+    restart: unless-stopped
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --allowed-hosts mlflow,mlflow:5000,localhost,localhost:5001,127.0.0.1,127.0.0.1:5001
+    ports:
+      - "5001:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  # The prediction API. Loads models:/late_delivery_model@champion from the server.
+  api:
+    image: ds-intern-api:1.0
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ds_api
+    profiles: ["serving"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_NAME: late_delivery_model
+      MODEL_ALIAS: champion
+      OLIST_DB: olist
+      SNAPSHOT_AS_OF: "2018-05-01"      # history known up to the start of the "new" months
+      POSTGRES_HOST: postgres            # the service name, inside the compose network
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "8000:8000"
+
 volumes:
   pgdata:
+  mlflow_data:

@@ -18,6 +18,28 @@ logger = logging.getLogger(__name__)
 HISTORY_SQL = PROJECT_ROOT / "sql" / "olist" / "003_model_base.sql"
 GEO_SQL = PROJECT_ROOT / "sql" / "serving" / "001_geo_centroids.sql"
 LOG_DDL = PROJECT_ROOT / "sql" / "serving" / "002_predictions_log.sql"
+NEW_ORDERS_SQL = PROJECT_ROOT / "sql" / "serving" / "003_new_orders.sql"
+
+
+def load_new_orders(dbname: str, start, end) -> pd.DataFrame:
+    """Raw orders approved in [start, end) - what a production system would receive."""
+    with db.connect(dbname) as conn:
+        cur = conn.execute(NEW_ORDERS_SQL.read_text(encoding="utf-8"),
+                           {"start": pd.Timestamp(start).to_pydatetime(),
+                            "end": pd.Timestamp(end).to_pydatetime()})
+        return pd.DataFrame(cur.fetchall(), columns=[c.name for c in cur.description])
+
+
+def order_payloads(orders: pd.DataFrame) -> list[dict]:
+    """DataFrame rows -> JSON-ready request bodies for the API."""
+    payloads = []
+    for row in orders.to_dict("records"):
+        body = {k: (None if pd.isna(v) else v) for k, v in row.items()}
+        for key in ("purchase_ts", "approved_ts"):
+            body[key] = pd.Timestamp(body[key]).isoformat() if body[key] is not None else None
+        body["estimated_delivery_date"] = str(body["estimated_delivery_date"])
+        payloads.append(body)
+    return payloads
 
 
 def load_snapshot(dbname: str, as_of) -> FeatureSnapshot:

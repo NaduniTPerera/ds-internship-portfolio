@@ -44,6 +44,22 @@ dev = [
     "pre-commit==4.7.0",
     "locust==2.48.0",
 ]
+# The Docker image (API + MLflow server) installs ONLY this group: the same pinned
+# versions as above, without notebooks, forecasting or segmentation packages.
+serving = [
+    "fastapi==0.165.0",
+    "pydantic==2.14.4",
+    "uvicorn==0.55.0",
+    "mlflow==3.18.0",
+    "scikit-learn==1.9.1",
+    "skops==0.16.0",
+    "lightgbm==4.7.0",
+    "pandas==3.1.1",
+    "numpy==2.5.5",
+    "pyarrow==26.0.1",
+    "psycopg[binary]==3.3.9",
+    "python-dotenv==1.2.4",
+]
 
 [build-system]
 requires = ["hatchling"]
