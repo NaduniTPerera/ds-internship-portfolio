@@ -56,6 +56,8 @@ Host port 5433 is used so it does not clash with a local Postgres on 5432.
 | 2   | Data quality audit and EDA: profiling, 16 pandera rules, CI quality gate, cleaning policy, 9 EDA charts, rule tests | Done |
 | 3   | Statistics and experimentation (Olist): hypothesis tests, effect sizes, bootstrap, multiple comparisons, Simpson's paradox, power analysis | Done |
 | 4   | Supervised ML: late-delivery risk model with leakage-safe features, time split, 4 models, business threshold, MLflow registry | Done |
+| 5   | Time-series forecasting: hourly taxi demand per zone, baselines, statsforecast, global LightGBM, rolling-origin backtest, Optuna, SHAP | Done |
+| 6   | Unsupervised learning: cleaning, cohort retention, RFM features, KMeans vs GMM segments, CLV, stability | Done |
 
 ## Day 1: star schema
 
@@ -216,3 +218,61 @@ uv run mlflow ui --backend-store-uri sqlite:///mlflow.db   # browse runs: http:/
 | 7. MLflow | `mlflow.db`, `mlruns/` (local, not in git) | 16 runs; `late_delivery_model` version 2 = `champion` |
 
 Most important feature: `slack_days` (promised days minus the route's usual delivery time).
+
+## Day 5: Hourly taxi demand forecasting (20 zones)
+
+Forecast hourly pickups for the 20 busiest zones, made each day at 00:00 for the next 24 hours.
+Every feature is known at that moment (tested with a series whose values reveal their time).
+
+```bash
+uv run python -m demand.data          # SQL hour grid (zeros kept) -> data/processed/
+uv run python -m demand.decompose     # MSTL decomposition for 3 zones
+uv run python -m demand.evaluate baselines
+uv run python -m demand.statistical   # statsforecast on 3 zones (~40 min)
+uv run python -m demand.lgbm          # global LightGBM, default settings
+uv run python -m demand.tune          # Optuna, 40 trials, CV on May; then June backtest
+uv run python -m demand.explain       # SHAP
+```
+
+| Method (June backtest, 4 weekly folds, 20 zones) | MAE | WAPE | MASE |
+|---|---:|---:|---:|
+| **LightGBM, Optuna-tuned** | **20.49** | **13.8%** | **0.767** |
+| LightGBM, default | 21.21 | 14.3% | 0.795 |
+| Seasonal moving average (4 weeks), best baseline | 21.75 | 14.7% | 0.814 |
+| Seasonal naive (same hour last week) | 27.95 | 18.8% | 1.054 |
+
+Statistical models (MSTL + ETS, AutoARIMA) were worse than seasonal naive on the 3 zones they
+ran on. MAPE is undefined here because of hours with 0 pickups; WAPE and MASE are used instead.
+SHAP shows the model mainly follows the same hour last week. It under-forecasts peaks and
+under-reacts to holidays, and the dispatcher notes in [`shap.md`](reports/day5/shap.md) explain
+how to use that.
+Reports: [`reports/day5/`](reports/day5/).
+
+## Day 6: Customer segmentation, cohorts and CLV (Online Retail II)
+
+Data: [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+(download the zip into `data/raw/online_retail/` and unzip it).
+
+```bash
+uv run python -m retail.data          # read the Excel once -> Parquet
+uv run python -m retail.clean         # documented cleaning rules
+uv run python -m retail.cohort        # retention matrix + heatmap
+uv run python -m retail.features      # RFM + behaviour features
+uv run python -m retail.cluster --k 5 # KMeans vs GMM, PCA
+uv run python -m retail.segments      # named segments + actions
+uv run python -m retail.clv           # historic + 6-month CLV
+uv run python -m retail.stability     # bootstrap ARI + time window
+```
+
+| Segment | Customers | Revenue share | Action |
+|---|---:|---:|---|
+| Champions | 1,371 | 76% | Loyalty / VIP, no discounts |
+| At Risk | 1,800 | 14% | Win-back before the autumn peak |
+| New Customers | 1,209 | 6% | Onboarding, second-order incentive |
+| Hibernating | 1,355 | 2% | Low-cost reminders, then stop |
+| Serial Returners | 117 | 2% | Investigate the return causes |
+
+Segments are stable (bootstrap ARI 0.93). The 6-month CLV estimate is an optimistic upper bound:
+the method over-predicted by 44% in an out-of-time check, and [`clv.md`](reports/day6/clv.md)
+explains why.
+Reports: [`reports/day6/`](reports/day6/).
