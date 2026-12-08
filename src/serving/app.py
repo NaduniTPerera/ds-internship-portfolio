@@ -21,6 +21,7 @@ import uuid
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 
+from anyio import to_thread
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request
 
 from delivery_model.features import FEATURES
@@ -66,6 +67,12 @@ def create_app(services: Services | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        # Sync endpoints run in a thread pool (40 threads by default). Predictions are
+        # CPU-bound and Python runs one thread at a time per process, so 40 threads only
+        # fight each other and starve the event loop (uvicorn then kills the worker as
+        # unresponsive). A few threads per worker; extra requests wait their turn.
+        to_thread.current_default_thread_limiter().total_tokens = int(
+            os.getenv("PREDICT_THREADS", "4"))
         app.state.services = services or services_from_env()
         yield
 

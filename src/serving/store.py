@@ -1,7 +1,8 @@
 """Postgres access for serving: the feature snapshot and the prediction log."""
 
-import json
 import logging
+import math
+import threading
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -69,21 +70,40 @@ class PredictionLogger(Protocol):
     def write(self, records: list[LogRecord]) -> None: ...
 
 
+def json_safe(features: dict) -> dict:
+    """NaN / infinity are not valid JSON (Postgres rejects them): store them as null."""
+    out = {}
+    for key, value in features.items():
+        if isinstance(value, float) and not math.isfinite(value):
+            value = None
+        elif isinstance(value, pd.Timestamp):
+            value = value.isoformat()
+        out[key] = value
+    return out
+
+
 class PostgresPredictionLogger:
     """Writes prediction records to predictions_log (created if missing)."""
 
     def __init__(self, dbname: str):
         self.dbname = dbname
+        self._conn = None
+        self._lock = threading.Lock()       # one connection per process, shared by threads
         with db.connect(dbname) as conn:
             db.run_sql_file(conn, LOG_DDL)
 
+    def _connection(self):
+        if self._conn is None or self._conn.closed:
+            self._conn = db.connect(self.dbname)
+        return self._conn
+
     def write(self, records: list[LogRecord]) -> None:
         rows = [(r.request_id, r.order_id, r.model_name, r.model_version,
-                 Jsonb(json.loads(json.dumps(r.features, default=str))), r.late_probability,
+                 Jsonb(json_safe(r.features)), r.late_probability,
                  r.high_risk, r.threshold, r.latency_ms, r.snapshot_as_of.to_pydatetime())
                 for r in records]
         try:
-            with db.connect(self.dbname) as conn, conn.cursor() as cur:
+            with self._lock, self._connection().cursor() as cur:
                 cur.executemany(
                     "INSERT INTO predictions_log (request_id, order_id, model_name, "
                     "model_version, features, late_probability, high_risk, threshold, "
@@ -91,6 +111,7 @@ class PostgresPredictionLogger:
                     rows)
         except Exception:                           # never fail a prediction because of logging
             logger.exception("could not write %d prediction log rows", len(rows))
+            self._conn = None                       # reconnect next time
 
 
 class MemoryPredictionLogger:

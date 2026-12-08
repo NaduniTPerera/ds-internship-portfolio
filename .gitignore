@@ -48,3 +48,7 @@ mlartifacts/
 
 # Evidently HTML reports are ~5 MB and regenerable (see README Day 7)
 reports/day7/monitoring/*.html
+# locust raw output (only the *_stats.csv summaries are kept)
+reports/day7/loadtest/*_history.csv
+reports/day7/loadtest/*_exceptions.csv
+reports/day7/loadtest/*_failures.csv

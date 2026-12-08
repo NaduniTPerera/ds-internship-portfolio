@@ -24,12 +24,26 @@ class ModelBundle:
         return [float(p) for p in self.model.predict_proba(features)[:, 1]]
 
 
+def single_threaded(model):
+    """Set n_jobs=1 on every step that has it.
+
+    Training used n_jobs=-1 (all cores). In an API that would start a pool of threads for
+    EVERY request and make concurrent requests fight over the cores; serving gets its
+    parallelism from handling many requests at once instead.
+    """
+    steps = getattr(model, "named_steps", {}).values() or [model]
+    for step in [model, *steps]:
+        if hasattr(step, "n_jobs"):
+            step.n_jobs = 1
+    return model
+
+
 def load_from_registry(name: str, alias: str, tracking_uri: str) -> ModelBundle:
     """models:/<name>@<alias>; the decision threshold comes from the training run."""
     mlflow.set_tracking_uri(tracking_uri)
     client = MlflowClient()
     version = client.get_model_version_by_alias(name, alias)
-    model = mlflow.sklearn.load_model(f"models:/{name}@{alias}")
+    model = single_threaded(mlflow.sklearn.load_model(f"models:/{name}@{alias}"))
     run = client.get_run(version.run_id)
     threshold = run.data.metrics.get("val_threshold", DEFAULT_THRESHOLD)
     return ModelBundle(model=model, name=name, alias=alias, version=str(version.version),
