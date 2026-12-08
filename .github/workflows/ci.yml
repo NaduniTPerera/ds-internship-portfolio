@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.10"
+          enable-cache: true
+
+      - name: Install Python and dependencies (from uv.lock)
+        run: |
+          uv python install 3.12
+          uv sync --frozen
+
+      - name: Ruff
+        run: uv run ruff check .
+
+      - name: Tests with coverage (serving package must stay >= 70%)
+        run: >
+          uv run pytest -q
+          --cov=serving --cov-report=term-missing --cov-fail-under=70
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the API image
+        run: docker build -f docker/Dockerfile -t ds-intern-api:ci .
+
+      - name: Report image size
+        run: docker image ls ds-intern-api:ci --format "{{.Repository}}:{{.Tag}} {{.Size}}"
