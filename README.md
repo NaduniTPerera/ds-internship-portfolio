@@ -58,6 +58,7 @@ Host port 5433 is used so it does not clash with a local Postgres on 5432.
 | 4   | Supervised ML: late-delivery risk model with leakage-safe features, time split, 4 models, business threshold, MLflow registry | Done |
 | 5   | Time-series forecasting: hourly taxi demand per zone, baselines, statsforecast, global LightGBM, rolling-origin backtest, Optuna, SHAP | Done |
 | 6   | Unsupervised learning: cleaning, cohort retention, RFM features, KMeans vs GMM segments, CLV, stability | Done |
+| 7   | MLOps: FastAPI service with MLflow registry model, prediction logging, Docker + compose, tests + CI, batch scoring, Evidently monitoring, load test | Done |
 
 ## Day 1: star schema
 
@@ -276,3 +277,41 @@ Segments are stable (bootstrap ARI 0.93). The 6-month CLV estimate is an optimis
 the method over-predicted by 44% in an out-of-time check, and [`clv.md`](reports/day6/clv.md)
 explains why.
 Reports: [`reports/day6/`](reports/day6/).
+
+## Day 7: Deploying the late-delivery model (MLOps)
+
+The Day 4 champion runs as a production-style service. The API loads the model from the
+**MLflow registry by alias** (`models:/late_delivery_model@champion`), not from a file path.
+
+```bash
+# start Postgres + MLflow server + API (image: multi-stage, non-root, slim, pinned deps)
+docker compose --env-file .env -f docker/docker-compose.yml --profile serving up -d --build
+uv run python -m serving.promote        # copy the champion into the MLflow server registry
+docker compose --env-file .env -f docker/docker-compose.yml --profile serving restart api
+# http://localhost:8000/docs  (POST /predict, POST /predict/batch, GET /health, GET /model-info)
+
+uv run python -m serving.batch                  # daily job: score yesterday's orders
+uv run python -m serving.batch --backfill 2018-05-01 2018-08-31
+
+uv run python -m serving.monitor_prep           # monitoring data (project env)
+uv run --isolated --no-project --with-requirements monitoring/requirements.txt \
+    python monitoring/drift_report.py           # Evidently (needs pandas 2: isolated env)
+
+uv run python -m loadtest.export_orders
+uv run locust -f loadtest/locustfile.py --headless -u 10 -r 10 -t 60s \
+    --host http://localhost:8000 --csv reports/day7/loadtest/u10
+uv run python -m loadtest.report
+```
+
+| Piece | Result |
+|---|---|
+| API | Pydantic validation (negative freight, unknown state, bad dates -> 422); same feature code as Day 4 (parity test) |
+| Prediction log | Every prediction -> Postgres `predictions_log` (request id, time, features, probability, model version, latency) |
+| Docker image | `ds-intern-api:1.0` = **1.33 GB** (Python venv 850 MB: pyarrow, scipy, pandas, mlflow, sklearn); runs as uid 10001 |
+| Tests + CI | 122 tests, `serving` coverage **78%** (gate 70%); GitHub Actions: ruff, pytest, docker build; pre-commit hooks |
+| Batch job | 123 days backfilled, 25,975 orders scored; retries with back-off, audit table `batch_runs`, re-runs are idempotent |
+| Monitoring | 44% of features drifted, prediction drift 0.45, PR-AUC 0.064 vs 0.242 in validation -> alerts fire; Aug 2018 ROC-AUC 0.48 = retrain |
+| Load test | 10 users: p50 76 ms, p95 230 ms, 23.8 req/s, 0 failures. 50 users: past capacity (p95 2.4 s, 26.9 req/s) |
+
+Reports: [`monitoring.md`](reports/day7/monitoring.md) (alert rules + retraining policy),
+[`loadtest.md`](reports/day7/loadtest.md).
