@@ -6,6 +6,7 @@
 
 | Method | What it does | MAE | RMSE | WAPE | MASE |
 |---|---|---:|---:|---:|---:|
+| `lightgbm_tuned` | Global LightGBM, Optuna-tuned | 20.49 ± 1.25 | 32.01 | 13.8% | 0.767 |
 | `lightgbm_default` | Global LightGBM, default settings | 21.21 ± 1.30 | 32.74 | 14.3% | 0.795 |
 | `seasonal_ma_4w` | Mean of the same hour over the last 4 weeks | 21.75 ± 2.54 | 34.17 | 14.7% | 0.814 |
 | `seasonal_naive` | Same hour last week | 27.95 ± 5.80 | 44.29 | 18.8% | 1.054 |
