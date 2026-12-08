@@ -20,5 +20,5 @@ Raw: 1,067,371 rows, 2009-12-01 to 2011-12-09, revenue 19,287,251 GBP. Rules are
 
 - **Product codes:** a pattern such as '5 digits + letters' would also delete real products with unusual codes (e.g. `DCGS0058` 'MISO PRETTY GUM', `SP1002` 'KID'S CHALKBOARD/EASEL'). Service codes are therefore listed explicitly after checking each one.
 - **Cancellations** are not sales, but they are kept separately: how often a customer returns goods is useful behaviour for segmentation.
-- **Missing Customer ID** removes 22.8% of rows but only about 15% of sales revenue. Those sales are real, but they cannot be attributed to a customer, so they cannot be used for cohorts, RFM or CLV.
+- **Missing Customer ID** affects 22.8% of raw rows but only 15.4% of sales revenue. Those sales are real, but they cannot be attributed to a customer, so they cannot be used for cohorts, RFM or CLV.
 - **Wholesale outliers:** the two largest lines (80,995 and 74,215 units) were cancelled immediately. Since cancellations are removed from sales, keeping the original lines would make those two customers look like top spenders.

@@ -84,7 +84,8 @@ def clean(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
         if rule.name == "cancellations":
             returns = df[mask & df["customer_id"].notna()].copy()
         log.append({"rule": rule.name, "description": rule.description,
-                    "rows_removed": int(mask.sum()), "revenue_removed": df.loc[mask, "revenue"].sum(),
+                    "rows_removed": int(mask.sum()),
+                    "revenue_removed": df.loc[mask, "revenue"].sum(),
                     "rows_left": int((~mask).sum())})
         df = df[~mask]
     df = df.reset_index(drop=True)
@@ -95,6 +96,11 @@ def clean(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
 def write_report(raw: pd.DataFrame, sales: pd.DataFrame, returns: pd.DataFrame,
                  log: pd.DataFrame) -> None:
     raw_rev = (raw["quantity"] * raw["price"]).sum()
+    is_sale = ~raw["invoice"].str.startswith(("C", "A"))
+    raw_sales_rev = raw["quantity"] * raw["price"]
+    missing = raw["customer_id"].isna()
+    missing_rows = missing.mean()
+    missing_revenue = raw_sales_rev[is_sale & missing].sum() / raw_sales_rev[is_sale].sum()
     lines = [
         "# Day 6 - Cleaning rules (Online Retail II)",
         "",
@@ -105,24 +111,27 @@ def write_report(raw: pd.DataFrame, sales: pd.DataFrame, returns: pd.DataFrame,
         "| # | Rule | What it removes | Rows removed | Revenue removed (GBP) | Rows left |",
         "|---:|---|---|---:|---:|---:|",
         *[f"| {i} | `{r.rule}` | {r.description} | {r.rows_removed:,} | "
-          f"{r.revenue_removed:,.0f} | {r.rows_left:,} |" for i, r in enumerate(log.itertuples(), 1)],
+          f"{r.revenue_removed:,.0f} | {r.rows_left:,} |"
+          for i, r in enumerate(log.itertuples(), 1)],
         "",
         f"**Clean sales:** {len(sales):,} rows ({len(sales) / len(raw):.1%} of raw), "
         f"{sales['customer_id'].nunique():,} customers, {sales['invoice'].nunique():,} invoices, "
         f"revenue {sales['revenue'].sum():,.0f} GBP.",
         f"**Returns table:** {len(returns):,} cancellation lines with a customer "
-        f"({returns['customer_id'].nunique():,} customers), used for each customer's return rate.",
+        f"({returns['customer_id'].nunique():,} customers), used for each customer's "
+        "return rate.",
         "",
         "## Why these rules",
         "",
         "- **Product codes:** a pattern such as '5 digits + letters' would also delete real "
         "products with unusual codes (e.g. `DCGS0058` 'MISO PRETTY GUM', `SP1002` 'KID'S "
-        "CHALKBOARD/EASEL'). Service codes are therefore listed explicitly after checking each one.",
+        "CHALKBOARD/EASEL'). Service codes are therefore listed explicitly after checking "
+        "each one.",
         "- **Cancellations** are not sales, but they are kept separately: how often a customer "
         "returns goods is useful behaviour for segmentation.",
-        "- **Missing Customer ID** removes 22.8% of rows but only about 15% of sales revenue. "
-        "Those sales are real, but they cannot be attributed to a customer, so they cannot be "
-        "used for cohorts, RFM or CLV.",
+        f"- **Missing Customer ID** affects {missing_rows:.1%} of raw rows but only "
+        f"{missing_revenue:.1%} of sales revenue. Those sales are real, but they cannot be "
+        "attributed to a customer, so they cannot be used for cohorts, RFM or CLV.",
         "- **Wholesale outliers:** the two largest lines (80,995 and 74,215 units) were "
         "cancelled immediately. Since cancellations are removed from sales, keeping the "
         "original lines would make those two customers look like top spenders.",
@@ -148,8 +157,9 @@ def main(argv: list[str] | None = None) -> int:
     sales.to_parquet(SALES_PATH, index=False)
     returns.to_parquet(RETURNS_PATH, index=False)
     write_report(raw, sales, returns, log)
+    summary = log[["rule", "rows_removed", "revenue_removed", "rows_left"]]
     logger.info("\n%s\nsales %d rows, %d customers; returns %d rows",
-                log[["rule", "rows_removed", "revenue_removed", "rows_left"]].to_string(index=False),
+                summary.to_string(index=False),
                 len(sales), sales["customer_id"].nunique(), len(returns))
     return 0
 
