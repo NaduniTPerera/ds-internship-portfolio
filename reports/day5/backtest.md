@@ -6,6 +6,7 @@
 
 | Method | What it does | MAE | RMSE | WAPE | MASE |
 |---|---|---:|---:|---:|---:|
+| `lightgbm_default` | Global LightGBM, default settings | 21.21 ± 1.30 | 32.74 | 14.3% | 0.795 |
 | `seasonal_ma_4w` | Mean of the same hour over the last 4 weeks | 21.75 ± 2.54 | 34.17 | 14.7% | 0.814 |
 | `seasonal_naive` | Same hour last week | 27.95 ± 5.80 | 44.29 | 18.8% | 1.054 |
 | `moving_average_24h` | Mean of the last 24 hours, flat | 86.90 ± 2.87 | 109.74 | 58.6% | 3.244 |
